@@ -76,6 +76,37 @@ const episodesEn = defineCollection({
   schema: episodeSchema,
 });
 
+const projectSubSchema = z.object({
+  name: z.string(),
+  description: z.string(),
+  image: z.string().optional(),
+});
+
+const projectSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  role: z.string(),
+  icon: z.enum(['stancona', 'wrench']),
+  cover: z.string().optional(),
+  url: z.string().url().optional(),
+  order: z.number(),
+  problem: z.string(),
+  solution: z.string(),
+  tools: z.string(),
+  result: z.string(),
+  tags: z.array(z.string()),
+  subprojects: z.array(projectSubSchema).optional(),
+});
+
+const projectsTr = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects/tr" }),
+  schema: projectSchema,
+});
+const projectsEn = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects/en" }),
+  schema: projectSchema,
+});
+
 export const collections = {
   postsTr,
   postsEn,
@@ -85,4 +116,6 @@ export const collections = {
   showsEn,
   episodesTr,
   episodesEn,
+  projectsTr,
+  projectsEn,
 };

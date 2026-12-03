@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Section from '../Section.astro';
 import Badge from '../Badge.astro';
-import Icon from '../Icon.astro';
+import VisualPlaceholder from '../VisualPlaceholder.astro';
+import { getProjects } from '../../lib/projects';
+import { localePath } from '../../i18n';
 import type { Dictionary } from '../../i18n/tr';
 import type { Locale } from '../../i18n';
 
@@ -13,50 +14,55 @@ interface Props {
 
 const { locale, t } = Astro.props;
 const p = t.projectsPage;
+const projects = await getProjects(locale);
 ---
 
 <BaseLayout locale={locale} t={t} title={t.meta.projects} description={t.meta.projectsDescription}>
-  <Section id="projects" title={p.title} sub={p.sub}>
-    <p class="text-xl text-base-content/70 max-w-2xl">{p.lead}</p>
-  </Section>
+  <section class="border-b border-base-300">
+    <div class="max-w-[760px] mx-auto px-6 py-[72px]">
+      <div class="font-mono text-xs text-base-content/60">{p.crumb}</div>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl mt-6 mb-4 leading-tight">
+        {p.title}
+      </h1>
+      <p class="text-base-content/70 text-lg max-w-2xl mb-10">{p.lead}</p>
 
-  <div class="max-w-[1100px] mx-auto px-6">
-    {p.cards.map((c) => (
-      <div class="py-14 border-b border-base-300">
-        <div class="flex justify-between items-baseline flex-wrap gap-3 mb-4">
-          <h2 class="font-display font-bold text-2xl">{c.title}</h2>
-          <span class="font-mono text-xs text-accent tracking-wide">{c.role}</span>
-        </div>
-
-        {c.icon === 'stancona' ? (
-          <img src="/stancona-s.svg" alt={`${c.title} monogram`} class="w-8 h-8 mb-4" />
-        ) : (
-          <Icon name={c.icon} />
-        )}
-
-        <p class="text-base-content/70 max-w-3xl mb-5 leading-relaxed">
-          <span class="font-mono text-sm text-accent">{p.problemLabel} →</span>{' '}
-          <strong class="text-base-content">{c.problem}</strong><br />
-          <span class="font-mono text-sm text-success">{p.solutionLabel} →</span>{' '}
-          {c.solutionLead}
-          {c.solutionStrong && <strong class="text-base-content"> {c.solutionStrong}</strong>}
-          {c.solutionMid && <> {c.solutionMid}</>}<br />
-          <span class="font-mono text-sm text-info">{p.toolsLabel} →</span> {c.tools}
-          {c.toolsTail && <>{c.toolsTail}</>}.<br />
-          <span class="font-mono text-sm text-info">{p.resultLabel} →</span> {c.resultLead}{' '}
-          {c.resultTail}
-        </p>
-
-        <div class="flex flex-wrap gap-2">
-          {c.tags.map((tag, j) => (
-            <Badge variant={j === 0 ? 'primary' : 'default'}>{tag}</Badge>
-          ))}
-        </div>
+      <div class="space-y-6">
+        {projects.map((proj) => (
+          <a
+            href={localePath(locale, `/projects/${proj.id}`)}
+            class="group border border-base-300 p-6 flex flex-col sm:flex-row gap-6 hover:border-primary transition-colors"
+          >
+            <div class="w-[120px] h-[120px] shrink-0">
+              <VisualPlaceholder
+                label={p.visualNote}
+                icon={proj.data.icon}
+                class="w-full h-full"
+              />
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 class="font-display font-bold text-xl text-base-content group-hover:text-primary transition-colors">
+                  {proj.data.title}
+                </h2>
+                <span class="font-mono text-xs text-accent">{proj.data.role}</span>
+              </div>
+              <p class="text-sm text-base-content/70 mt-2">{proj.data.description}</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                {proj.data.tags.map((tag, j) => (
+                  <Badge variant={j === 0 ? 'primary' : 'default'}>{tag}</Badge>
+                ))}
+              </div>
+              <span class="inline-block mt-4 font-mono text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                {p.detail} →
+              </span>
+            </div>
+          </a>
+        ))}
       </div>
-    ))}
 
-    <div class="py-10 font-mono text-xs text-base-content/60 tracking-wide border-b border-base-300">
-      {p.noteLead} <span class="text-accent">{p.noteStrong}</span> {p.noteTail}
+      <div class="mt-8 border-t border-dashed border-base-300 pt-4 font-mono text-xs text-base-content/60 tracking-wide">
+        {p.noteLead} <span class="text-accent">{p.noteStrong}</span> {p.noteTail}
+      </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

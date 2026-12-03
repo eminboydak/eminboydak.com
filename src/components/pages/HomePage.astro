@@ -90,6 +90,12 @@ const revealClasses = [
             <strong class="text-base-content">{c.solutionStrong}</strong> {c.solutionTail}
           </p>
           <p class="font-mono text-xs text-accent mb-4">{c.role}</p>
+          <a
+            href={localePath(locale, `/projects/${c.slug}`)}
+            class="inline-block font-mono text-xs text-primary hover:underline mb-4"
+          >
+            {h.projects.detail} →
+          </a>
           <div class="flex flex-wrap gap-2 mt-auto pt-4">
             {c.tags.map((tag, j) => (
               <Badge variant={j === 0 ? 'primary' : 'default'}>{tag}</Badge>

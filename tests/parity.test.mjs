@@ -48,7 +48,7 @@ const LOCALES = ['tr', 'en'];
 
 // ---------------------------------------------------------------- content parity
 
-for (const kind of ['shows', 'episodes']) {
+for (const kind of ['shows', 'episodes', 'projects']) {
   test(`${kind}: TR and EN have the same files`, () => {
     const tr = ids(`src/content/${kind}/tr`);
     const en = ids(`src/content/${kind}/en`);
@@ -56,6 +56,20 @@ for (const kind of ['shows', 'episodes']) {
     assert.ok(tr.length > 0, `${kind}: no files found`);
   });
 }
+
+test('projects: shared fields are identical across locales', () => {
+  for (const id of ids('src/content/projects/tr')) {
+    const tr = frontmatter(join(ROOT, 'src/content/projects/tr', `${id}.md`));
+    const en = frontmatter(join(ROOT, 'src/content/projects/en', `${id}.md`));
+    for (const key of ['url', 'icon', 'order']) {
+      assert.equal(tr[key], en[key], `project ${id}: "${key}" differs between locales`);
+    }
+    assert.ok(tr.title && en.title, `project ${id}: title missing`);
+    assert.ok(tr.description && en.description, `project ${id}: description missing`);
+    assert.ok(tr.problem && en.problem, `project ${id}: problem missing`);
+    assert.ok(tr.result && en.result, `project ${id}: result missing`);
+  }
+});
 
 test('shows: shared link fields are identical across locales', () => {
   for (const id of ids('src/content/shows/tr')) {

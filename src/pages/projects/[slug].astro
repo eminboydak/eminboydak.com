@@ -1,0 +1,17 @@
+---
+import ProjectDetailPage from '../../components/pages/ProjectDetailPage.astro';
+import { tr } from '../../i18n/tr';
+import { getProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects('tr');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectDetailPage locale="tr" t={tr} project={project} />

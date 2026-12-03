@@ -1,7 +1,7 @@
 # emin boydak
 
 > Emin Boydak is a systems engineer based in Istanbul, Turkey. He works on forward
-> deployment engineering, embedded systems and full-stack development, and writes about
+> deployed engineering, embedded systems and full-stack development, and writes about
 > systems, AI agents, TTRPG and field work. He is the founder of Stancona.
 
 This site is bilingual. Turkish is the default locale at `/`; English lives under `/en/`.
@@ -21,7 +21,9 @@ This site is bilingual. Turkish is the default locale at `/`; English lives unde
 
 ## Pages
 
-- [Projects](https://eminboydak.com/projects)
+- [Projects](https://eminboydak.com/projects): portfolio index
+  - [Stancona](https://eminboydak.com/projects/stancona) — multi-community game and marketplace (founder)
+  - [AEB Mühendislik](https://eminboydak.com/projects/aeb-muhendislik) — network, server and infrastructure engineering
 - [Legal / privacy / cookie policy](https://eminboydak.com/legal)
 - [Home (Turkish)](https://eminboydak.com/) · [Home (English)](https://eminboydak.com/en)
 

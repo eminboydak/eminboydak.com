@@ -49,9 +49,9 @@ for (const file of walk(DIST)) {
 
   const path = ogImage.replace(SITE, '');
   const locale = path.includes('/en/') ? 'en' : 'tr';
-  const kind = path.includes('/blog/') ? 'blog' : path.includes('/podcast/') ? 'podcast' : 'home';
+  const kind = path.includes('/blog/') ? 'blog' : path.includes('/podcast/') ? 'podcast' : path.includes('/projects/') ? 'projects' : 'home';
   const kicker =
-    kind === 'blog' ? (locale === 'tr' ? 'BLOG YAZISI' : 'BLOG POST') : kind === 'podcast' ? 'PODCAST' : locale === 'tr' ? 'KİŞİSEL SİTE' : 'PERSONAL SITE';
+    kind === 'blog' ? (locale === 'tr' ? 'BLOG YAZISI' : 'BLOG POST') : kind === 'podcast' ? 'PODCAST' : kind === 'projects' ? (locale === 'tr' ? 'PROJE' : 'PROJECT') : locale === 'tr' ? 'KİŞİSEL SİTE' : 'PERSONAL SITE';
 
   const pageName = decodeEntities(title.replace(/ · emin boydak$/, ''));
   const node = cardTemplate({ kicker, title: pageName, cover: kind === 'podcast', locale });

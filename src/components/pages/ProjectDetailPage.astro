@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../Badge.astro';
+import VisualPlaceholder from '../VisualPlaceholder.astro';
+import { localePath } from '../../i18n';
+import type { Dictionary } from '../../i18n/tr';
+import type { Locale } from '../../i18n';
+import type { Project } from '../../lib/projects';
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+  project: Project;
+}
+
+const { locale, t, project } = Astro.props;
+const p = t.projectsPage;
+const d = project.data;
+
+const story = [
+  { label: p.problemLabel, text: d.problem, tone: 'text-error' },
+  { label: p.solutionLabel, text: d.solution, tone: 'text-success' },
+  { label: p.toolsLabel, text: d.tools, tone: 'text-info' },
+  { label: p.resultLabel, text: d.result, tone: 'text-primary' },
+] as const;
+---
+
+<BaseLayout locale={locale} t={t} title={d.title} description={d.description} ogImage={`/og/${locale}/projects/${project.id}.png`}>
+  <section class="border-b border-base-300">
+    <div class="max-w-[760px] mx-auto px-6 py-[72px]">
+      <a href={localePath(locale, '/projects')} class="font-mono text-xs text-base-content/60 hover:text-primary transition-colors">
+        {p.back}
+      </a>
+
+      <!-- hero: title + cover -->
+      <div class="mt-6 flex flex-col sm:flex-row items-start gap-6">
+        <div class="w-20 h-20 shrink-0">
+          <VisualPlaceholder label={p.visualNote} icon={d.icon} class="w-full h-full" />
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-tight break-words">
+            {d.title}
+          </h1>
+          <p class="font-mono text-xs text-accent mt-3">{d.role}</p>
+        </div>
+      </div>
+
+      <p class="text-base-content/70 text-lg mt-6 max-w-2xl">{d.description}</p>
+
+      <div class="flex flex-wrap items-center gap-3 mt-6">
+        {d.url && (
+          <a href={d.url} target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+            {p.visit} ↗
+          </a>
+        )}
+        <div class="flex flex-wrap gap-2">
+          {d.tags.map((tag, j) => (
+            <Badge variant={j === 0 ? 'primary' : 'default'}>{tag}</Badge>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- cover visual -->
+  <section class="border-b border-base-300">
+    <div class="max-w-[760px] mx-auto px-6 py-8">
+      <VisualPlaceholder
+        label={p.visualNote}
+        icon={d.icon}
+        class="w-full aspect-[16/9] max-h-[420px]"
+      />
+    </div>
+  </section>
+
+  <!-- story: problem → solution → tools → result -->
+  <section class="border-b border-base-300">
+    <div class="max-w-[760px] mx-auto px-6 py-12">
+      <ol class="space-y-4">
+        {story.map((step, i) => (
+          <li class="flex gap-4">
+            <span class="font-mono text-xs text-base-content/40 pt-1 w-6 shrink-0">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div class="min-w-0 grow border-l border-base-300 pl-4 pb-1">
+              <span class:list={['font-mono text-xs uppercase tracking-wide', step.tone]}>
+                {step.label} →
+              </span>
+              <p class="text-base-content/80 mt-1 leading-relaxed">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- sub-projects: expandable -->
+  {d.subprojects && d.subprojects.length > 0 && (
+    <section class="border-b border-base-300">
+      <div class="max-w-[760px] mx-auto px-6 py-12">
+        <div class="flex items-baseline justify-between gap-4 mb-5">
+          <h2 class="font-mono text-sm uppercase tracking-[0.08em] text-base-content/60">
+            {p.subLabel}
+          </h2>
+          <span class="font-mono text-[11px] text-base-content/40">{p.subHint}</span>
+        </div>
+
+        <div class="space-y-3">
+          {d.subprojects.map((sub) => (
+            <details class="group border border-base-300">
+              <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 select-none">
+                <span class="font-display font-bold text-base-content group-hover:text-primary transition-colors">
+                  {sub.name}
+                </span>
+                <span class="font-mono text-primary shrink-0 transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 grid sm:grid-cols-[1fr_200px] gap-5 items-start">
+                <p class="text-sm text-base-content/70 leading-relaxed">{sub.description}</p>
+                <VisualPlaceholder label={p.visualNote} class="w-full aspect-[4/3]" />
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
