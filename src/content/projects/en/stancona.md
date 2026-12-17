@@ -22,5 +22,5 @@ subprojects:
   - name: AI Harness
     description: "AI-powered production tools — content and management automation."
   - name: Studio
-    description: "Content production and broadcast studio."
+    description: "Content production studio."
 ---

@@ -7,7 +7,7 @@ order: 2
 problem: "IT, ağ ve sunucu altyapısı tek kişide toplanmış; segmentasyon ve dokümantasyon eksik."
 solution: "Segmentli ağ (VLAN: corp, personel, misafir), Dell rack sunucu ve ağ altyapısı; web, hosting ve e-posta altyapısı. Elektrik ve otomasyon konusunda proje ekiplerine danışmanlık."
 tools: "ER605, Omada, Dell rack, Next.js, Cloudflare, Tailscale."
-result: "Bakılır, belgelenebilir, segmentli altyapı; raporlanabilir iş akışı."
+result: "Bakımı yapılabilir, belgelenmiş, segmentli altyapı; raporlanabilir bir iş akışı."
 tags: [sistem, network, vlan, danışmanlık]
 subprojects:
   - name: Ağ altyapısı

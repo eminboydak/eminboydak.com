@@ -5,9 +5,9 @@ role: "systems engineer — infrastructure, network, consulting"
 icon: wrench
 order: 2
 problem: "IT, network and server infrastructure concentrated in one person; segmentation and documentation missing."
-solution: "Segmented network (VLAN: corp, staff, guest), Dell rack server and network infrastructure; web, hosting and e-mail infrastructure. Consulting for project teams on electrical and automation."
+solution: "Segmented network (VLAN: corp, staff, guest), Dell rack server and network infrastructure; web, hosting and e-mail infrastructure. Electrical and automation consulting for project teams."
 tools: "ER605, Omada, Dell rack, Next.js, Cloudflare, Tailscale."
-result: "Maintainable, documentable, segmented infrastructure; reportable workflow."
+result: "Maintainable, documented, segmented infrastructure; a workflow you can report on."
 tags: [systems, network, vlan, consulting]
 subprojects:
   - name: Network
