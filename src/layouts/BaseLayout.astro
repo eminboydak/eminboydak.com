@@ -121,16 +121,17 @@ const personSchema = {
   </head>
   <body class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-50 bg-base-100/85 backdrop-blur border-b border-base-300">
-      <div class="max-w-[1100px] mx-auto px-6 h-16 flex items-center justify-between">
-        <a href={localePath(locale, '/')} class="font-display font-bold text-lg tracking-wide text-base-content">
-          emin boydak
+      <div class="max-w-[1100px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href={localePath(locale, '/')} class="font-display font-bold text-base sm:text-lg tracking-wide text-base-content">
+          <span class="sm:hidden">emin b.</span>
+          <span class="hidden sm:inline">emin boydak</span>
         </a>
-        <nav class="flex items-center gap-5">
+        <nav class="flex items-center gap-2.5 sm:gap-5">
           {nav.map((item) => (
             <a
               href={item.href}
               class:list={[
-                'text-sm transition-colors',
+                'text-xs sm:text-sm transition-colors whitespace-nowrap',
                 route === item.key || route.startsWith(item.key + '/')
                   ? 'text-primary'
                   : 'text-base-content/60 hover:text-primary',
@@ -142,7 +143,7 @@ const personSchema = {
           <a
             id="lang-switch"
             href={switchPath}
-            class="text-sm text-base-content/60 hover:text-primary transition-colors font-mono text-xs border border-base-300 px-2 py-0.5"
+            class="text-base-content/60 hover:text-primary transition-colors font-mono text-xs border border-base-300 px-1.5 sm:px-2 py-0.5"
           >
             {t.nav.switchLabel}
           </a>

@@ -24,7 +24,7 @@ const counts = await Promise.all(shows.map((s) => getEpisodes('tr', s.id)));
         <div class="space-y-6">
           {shows.map((s, i) => (
             <div class="border border-base-300 p-6 flex flex-col sm:flex-row gap-6">
-              <div class="w-[120px] h-[120px] shrink-0 border border-base-300 overflow-hidden">
+              <div class="w-24 h-24 sm:w-[120px] sm:h-[120px] shrink-0 border border-base-300 overflow-hidden">
                 <img src="/images/seyir-defteri-cover.jpg" alt={s.data.title} width="120" height="120" loading="lazy" class="w-full h-full object-cover" />
               </div>
               <div class="min-w-0">

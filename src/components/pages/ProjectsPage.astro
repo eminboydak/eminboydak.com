@@ -32,7 +32,7 @@ const projects = await getProjects(locale);
             href={localePath(locale, `/projects/${proj.id}`)}
             class="group border border-base-300 p-6 flex flex-col sm:flex-row gap-6 hover:border-primary transition-colors"
           >
-            <div class="w-[120px] h-[120px] shrink-0">
+            <div class="w-20 h-20 sm:w-[120px] sm:h-[120px] shrink-0">
               <VisualPlaceholder
                 label={p.visualNote}
                 icon={proj.data.icon}
